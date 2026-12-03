@@ -1,6 +1,6 @@
 {
   "name": "@samebase/alchemy-cloudflare-workers-builds",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Alchemy v2 resources for Cloudflare Workers Builds: a Worker whose code Workers Builds deploys, the repository connection, the triggers, the build variables, and the Worker secrets.",
   "keywords": [
     "alchemy",
@@ -48,29 +48,29 @@
     "prepare": "vp config --no-agent"
   },
   "dependencies": {
-    "@distilled.cloud/cloudflare": "1.0.0-rc.20"
+    "@distilled.cloud/cloudflare": "1.0.0-rc.23"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.87",
-    "@alchemy.run/github": "2.0.0-beta.87",
-    "@alchemy.run/test": "2.0.0-beta.87",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/github": "2.0.0-beta.88",
+    "@alchemy.run/test": "2.0.0-beta.88",
     "@arethetypeswrong/core": "^0.18.5",
-    "@effect/platform-node": "4.1.4",
-    "@effect/vitest": "4.1.4",
+    "@effect/platform-node": "4.2.0",
+    "@effect/vitest": "4.2.0",
     "@types/node": "^24.0.0",
-    "alchemy": "2.0.0-beta.87",
-    "effect": "4.1.4",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.0",
     "publint": "^0.3.25",
     "typescript": "^5.9.0",
     "vite-plus": "1.3.0",
     "vitest": "5.0.5"
   },
   "peerDependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.87",
-    "@alchemy.run/github": "2.0.0-beta.87",
-    "@effect/platform-node": "^4.1.4",
-    "alchemy": "2.0.0-beta.87",
-    "effect": "^4.1.4"
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/github": "2.0.0-beta.88",
+    "@effect/platform-node": "^4.2.0",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "^4.2.0"
   },
   "engines": {
     "node": ">=22"

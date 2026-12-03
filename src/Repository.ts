@@ -253,58 +253,11 @@ export const WorkerBuilds = Schema.Struct({
 });
 export type WorkerBuilds = typeof WorkerBuilds.Type;
 
-const nullableString = Schema.optional(Schema.NullOr(Schema.String));
+/** An item of GET /builds/tokens. */
+export type BuildToken = workersBuilds.ListTokensResultItem;
 
-/**
- * The fields of GET /builds/tokens items that the provider reads. The
- * distilled `listTokens` returns the items as Cloudflare sends them, without
- * a schema.
- */
-export const BuildToken = Schema.Struct({
-  buildTokenName: nullableString,
-  buildTokenUuid: nullableString,
-}).pipe(
-  Schema.encodeKeys({ buildTokenName: "build_token_name", buildTokenUuid: "build_token_uuid" }),
-);
-export type BuildToken = typeof BuildToken.Type;
-
-/**
- * The fields of GET /builds/workers/{script_tag}/triggers items that the
- * provider reads. The distilled `listTriggers` returns the items as
- * Cloudflare sends them, without a schema.
- */
-export const BuildTrigger = Schema.Struct({
-  triggerUuid: nullableString,
-  deletedOn: nullableString,
-  repoConnection: Schema.optional(
-    Schema.NullOr(
-      Schema.Struct({ repoConnectionUuid: nullableString }).pipe(
-        Schema.encodeKeys({ repoConnectionUuid: "repo_connection_uuid" }),
-      ),
-    ),
-  ),
-}).pipe(
-  Schema.encodeKeys({
-    triggerUuid: "trigger_uuid",
-    deletedOn: "deleted_on",
-    repoConnection: "repo_connection",
-  }),
-);
-export type BuildTrigger = typeof BuildTrigger.Type;
-
-/** Decodes the result of a distilled call that has no result schema. */
-const decodeList =
-  <A>(operation: string, item: Schema.Decoder<A>) =>
-  (result: unknown) =>
-    Schema.decodeUnknownEffect(Schema.Array(item))(result).pipe(
-      Effect.mapError(
-        (issue) =>
-          new WorkersBuildsError({
-            operation,
-            message: `${operation}: unexpected result: ${issue.message}`,
-          }),
-      ),
-    );
+/** An item of GET /builds/workers/{script_tag}/triggers. */
+export type BuildTrigger = workersBuilds.ListTriggersResultItem;
 
 /**
  * The fields of GET https://api.github.com/repos/{owner}/{name} that the
@@ -797,7 +750,6 @@ const listTriggers = (accountId: string, scriptTag: string) =>
   workersBuilds.listTriggers({ accountId, externalScriptId: scriptTag }).pipe(
     Effect.catchIf(isNotFound, () => Effect.succeed([])),
     refused("list build triggers"),
-    Effect.flatMap(decodeList("list build triggers", BuildTrigger)),
   );
 
 /** The repository of a configuration, with the GitHub ids that Workers Builds keeps as strings. */
@@ -857,10 +809,7 @@ const firstBuildToken = (accountId: string) =>
     for (let page = 1; ; page += 1) {
       const batch = yield* workersBuilds
         .listTokens({ accountId, page, perPage: BUILD_TOKEN_PAGE_SIZE })
-        .pipe(
-          refused("list build tokens"),
-          Effect.flatMap(decodeList("list build tokens", BuildToken)),
-        );
+        .pipe(refused("list build tokens"));
       tokens.push(...batch);
       if (batch.length < BUILD_TOKEN_PAGE_SIZE) break;
     }

@@ -1,6 +1,27 @@
 allowBuilds:
   esbuild: true
   workerd: false
+# pnpm installs a version only when it is one day old. These versions are younger.
+minimumReleaseAgeExclude:
+  # Published 2026-12-03 01:49 UTC. Remove after 2026-12-04 01:49 UTC.
+  - "@alchemy.run/acme@2.0.0-beta.88"
+  - "@alchemy.run/cloudflare-runtime@2.0.0-beta.88"
+  - "@alchemy.run/cloudflare@2.0.0-beta.88"
+  - "@alchemy.run/docker@2.0.0-beta.88"
+  - "@alchemy.run/github@2.0.0-beta.88"
+  - "@alchemy.run/node-utils@2.0.0-beta.88"
+  - "@alchemy.run/sql@2.0.0-beta.88"
+  - "@alchemy.run/test@2.0.0-beta.88"
+  - alchemy@2.0.0-beta.88
+  # Published 2026-12-03 00:38 UTC. Remove after 2026-12-04 00:38 UTC.
+  - "@distilled.cloud/acme@1.0.0-rc.23"
+  - "@distilled.cloud/aws4signer@1.0.0-rc.23"
+  - "@distilled.cloud/aws@1.0.0-rc.23"
+  - "@distilled.cloud/cloudflare@1.0.0-rc.23"
+  - "@distilled.cloud/core@1.0.0-rc.23"
+  - "@distilled.cloud/github@1.0.0-rc.23"
+  - "@distilled.cloud/iceberg@1.0.0-rc.23"
+  - "@distilled.cloud/s3@1.0.0-rc.23"
 # Vite+ runs the tests with its own vitest. One vite and one vitest for every
 # package, so @alchemy.run/test and @effect/vitest use the same vitest.
 overrides:
