@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.7.0
+
+The package now uses Alchemy `2.0.0-beta.88` and Effect 4.2.0. The resources do not change.
+
+- The peer dependencies are `alchemy@2.0.0-beta.88`, `@alchemy.run/cloudflare@2.0.0-beta.88`,
+  `@alchemy.run/github@2.0.0-beta.88`, `effect@^4.2.0`, and `@effect/platform-node@^4.2.0`.
+- `@distilled.cloud/cloudflare` is now `1.0.0-rc.23`, the version that
+  `@alchemy.run/cloudflare@2.0.0-beta.88` uses. This version has the Worker calls in
+  `@distilled.cloud/cloudflare/unstable/workers`, and it returns the lists of build tokens and
+  build triggers with a schema. `WorkersBuilds.Repository` reads the same fields as before.
+- The Cloudflare state store of Alchemy `2.0.0-beta.88` has a new version. The first run with
+  `2.0.0-beta.88` upgrades the state store of the account. After that, an older Alchemy cannot use
+  it. Upgrade all the stacks that share a state store together.
+
+Upgrade:
+
+```sh
+pnpm add -D @samebase/alchemy-cloudflare-workers-builds@0.7.0 alchemy@2.0.0-beta.88 @alchemy.run/cloudflare@2.0.0-beta.88 @alchemy.run/github@2.0.0-beta.88 effect@^4.2.0 @effect/platform-node@^4.2.0
+```
+
 ## 0.6.0
 
 The package now uses Alchemy `2.0.0-beta.87` and Effect 4.1.4. The resources do not change.

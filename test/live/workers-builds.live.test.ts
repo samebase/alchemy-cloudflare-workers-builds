@@ -8,7 +8,7 @@
 import { randomBytes } from "node:crypto";
 import * as Test from "@alchemy.run/test/Vitest";
 import { fromApiToken } from "@distilled.cloud/cloudflare/Credentials";
-import * as workers from "@distilled.cloud/cloudflare/workers";
+import * as betaWorkers from "@distilled.cloud/cloudflare/unstable/workers";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -55,7 +55,7 @@ const readBuilds = (scriptTag: string) =>
   ).pipe(Effect.provide(api));
 
 const readWorker = (workerId: string) =>
-  workers.getBetaWorker({ accountId: liveTargets.accountId, workerId }).pipe(
+  betaWorkers.getBetaWorker({ accountId: liveTargets.accountId, workerId }).pipe(
     Effect.catchTag("WorkerNotFound", () => Effect.succeed(undefined)),
     Effect.provide(api),
   );

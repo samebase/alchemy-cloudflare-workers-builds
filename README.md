@@ -14,7 +14,7 @@ The package adds only what Alchemy's `@alchemy.run/cloudflare` provider does not
 
 This is a community provider, maintained by [Samebase](https://samebase.com).
 
-Status: 0.6, pinned to `alchemy@2.0.0-beta.87` and Effect 4.1. Alchemy ships breaking changes
+Status: 0.7, pinned to `alchemy@2.0.0-beta.88` and Effect 4.2. Alchemy ships breaking changes
 between betas. Upgrade this package and Alchemy together.
 
 ## Ownership rule
@@ -41,7 +41,7 @@ two never write different values.
 ## Install
 
 ```sh
-pnpm add -D @samebase/alchemy-cloudflare-workers-builds alchemy@2.0.0-beta.87 @alchemy.run/cloudflare@2.0.0-beta.87 @alchemy.run/github@2.0.0-beta.87 effect@^4.1.4 @effect/platform-node@^4.1.4
+pnpm add -D @samebase/alchemy-cloudflare-workers-builds alchemy@2.0.0-beta.88 @alchemy.run/cloudflare@2.0.0-beta.88 @alchemy.run/github@2.0.0-beta.88 effect@^4.2.0 @effect/platform-node@^4.2.0
 ```
 
 ## Credentials

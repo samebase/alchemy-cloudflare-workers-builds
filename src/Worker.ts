@@ -5,6 +5,7 @@
 // version, bindings, vars, assets, or routes: Workers Builds runs
 // `wrangler deploy` from the repository, and the Wrangler file stays the only
 // source of truth for the deployed version.
+import * as betaWorkers from "@distilled.cloud/cloudflare/unstable/workers";
 import * as workers from "@distilled.cloud/cloudflare/workers";
 import { Resource } from "alchemy";
 import { Unowned } from "alchemy/AdoptPolicy";
@@ -37,7 +38,7 @@ export interface WorkerProps {
    */
   readonly subdomain?: { readonly enabled: boolean; readonly previewsEnabled: boolean };
   /** Workers Logs and traces. The default enables persisted invocation logs and disables traces. */
-  readonly observability?: workers.BetaWorkersCreateRequestObservability;
+  readonly observability?: betaWorkers.BetaWorkersCreateRequestObservability;
   /** @default false */
   readonly logpush?: boolean;
   /** @default [] */
@@ -56,7 +57,7 @@ export interface WorkerSettings {
     readonly enabled: boolean | null;
     readonly previewsEnabled: boolean | null;
   };
-  readonly observability?: workers.BetaWorkersGetResponseObservability;
+  readonly observability?: betaWorkers.BetaWorkersGetResponseObservability;
   readonly logpush?: boolean;
   /** Sorted. */
   readonly tags?: readonly string[];
@@ -107,7 +108,7 @@ export type Worker = Resource<
 export const Worker = Resource<Worker>("WorkersBuilds.Worker");
 
 /** Observability on create when the prop is absent: persisted invocation logs, no traces. */
-export const DEFAULT_OBSERVABILITY: workers.BetaWorkersCreateRequestObservability = {
+export const DEFAULT_OBSERVABILITY: betaWorkers.BetaWorkersCreateRequestObservability = {
   enabled: false,
   headSamplingRate: 1,
   redactQueryString: false,
@@ -127,7 +128,7 @@ export const createRequest = (
   accountId: string,
   name: string,
   props: WorkerProps,
-): workers.CreateBetaWorkerRequest => ({
+): betaWorkers.CreateBetaWorkerRequest => ({
   accountId,
   name,
   logpush: props.logpush ?? false,
@@ -278,7 +279,7 @@ export const WorkerProvider = () =>
         (output === undefined ? undefined : yield* findWorker(accountId, output.workerId)) ??
         (yield* findWorker(accountId, name));
       if (existing === undefined) {
-        const created = yield* workers
+        const created = yield* betaWorkers
           .createBetaWorker(createRequest(accountId, name, news))
           .pipe(refused("create Worker"));
         return yield* attributesOf(accountId, created, news);
@@ -294,7 +295,7 @@ export const WorkerProvider = () =>
       });
       // Read the Worker again, so the attributes hold the settings as
       // Cloudflare saved them, and the next drift check compares with them.
-      const edited = yield* workers
+      const edited = yield* betaWorkers
         .getBetaWorker({ accountId, workerId: existing.id })
         .pipe(refused("read Worker"));
       return yield* attributesOf(accountId, edited, news);
@@ -307,20 +308,20 @@ export const WorkerProvider = () =>
 
 /** Deletes the Worker with all of its versions and preview URLs. A missing Worker is not an error. */
 export const deleteWorker = (worker: WorkerAttributes) =>
-  workers.deleteBetaWorker({ accountId: worker.accountId, workerId: worker.workerId }).pipe(
+  betaWorkers.deleteBetaWorker({ accountId: worker.accountId, workerId: worker.workerId }).pipe(
     Effect.catchTag("WorkerNotFound", () => Effect.void),
     refused("delete Worker"),
   );
 
 const findWorker = (accountId: string, workerId: string) =>
-  workers.getBetaWorker({ accountId, workerId }).pipe(
+  betaWorkers.getBetaWorker({ accountId, workerId }).pipe(
     Effect.catchTag("WorkerNotFound", () => Effect.succeed(undefined)),
     refused("read Worker"),
   );
 
 /** The settings that `props` declare, as the Workers API reports them for `worker`. */
 const settingsOf = (
-  worker: workers.GetBetaWorkerResponse | workers.CreateBetaWorkerResponse,
+  worker: betaWorkers.GetBetaWorkerResponse | betaWorkers.CreateBetaWorkerResponse,
   props: WorkerProps,
 ): WorkerSettings => ({
   ...(props.subdomain === undefined
@@ -341,7 +342,7 @@ const settingsOf = (
 
 const attributesOf = (
   accountId: string,
-  worker: workers.GetBetaWorkerResponse | workers.CreateBetaWorkerResponse,
+  worker: betaWorkers.GetBetaWorkerResponse | betaWorkers.CreateBetaWorkerResponse,
   props: WorkerProps,
 ) =>
   workers.getSubdomain({ accountId }).pipe(

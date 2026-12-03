@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fromApiToken } from "@distilled.cloud/cloudflare/Credentials";
+import * as betaWorkers from "@distilled.cloud/cloudflare/unstable/workers";
 import * as workers from "@distilled.cloud/cloudflare/workers";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -176,7 +177,7 @@ describe("refused", () => {
   it("keeps the recorded invalid-name error of a Worker create", async () => {
     const server = respondJson(400, fixture("cloudflare/workers_create_invalid_name_error.json"));
     const error = await failure(
-      workers
+      betaWorkers
         .createBetaWorker({ accountId, name: "samebase app" })
         .pipe(refused("create Worker"), Effect.provide(server.layer)),
     );
